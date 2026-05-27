@@ -2,6 +2,7 @@ const reviewsService = require("../services/reviews.service");
 
 // GET /reviews/location/:locationId
 async function getReviewsByLocation(req, res) {
+  console.log(`fetching reviews for location ${req.params.locationId} ...`);
   try {
     const reviews = await reviewsService.fetchReviewsByLocation(
       req.params.locationId

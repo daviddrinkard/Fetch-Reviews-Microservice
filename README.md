@@ -32,9 +32,11 @@ npm run dev            # or: npm start
 
 ## Schema
 
-Mirrors the Arcadia Postgres schema: reviews live in `"Arcadia"."Reviews"` and
-link to a location via the `locationId` column. The client targets the `Arcadia`
-schema (configurable via `SUPABASE_SCHEMA`), and the table name is set with
+Reads the Arcadia Postgres schema: reviews live in `public.reviews`, linked to a
+location via the `location_id` column. The client targets the `public` schema
+(configurable via `SUPABASE_SCHEMA`), and the table name is set with
 `REVIEWS_TABLE`.
 
-Reviews columns: `reviewId`, `locationId`, `userId`, `rating`, `reviewText`.
+DB columns are snake_case (`review_id`, `location_id`, `user_id`, `rating`,
+`review_text`); the service maps them to camelCase in its JSON response:
+`reviewId`, `locationId`, `userId`, `rating`, `reviewText`.
