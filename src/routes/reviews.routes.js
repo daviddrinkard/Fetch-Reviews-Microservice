@@ -3,7 +3,7 @@ const reviewsController = require("../controllers/reviews.controller");
 
 const router = express.Router();
 
-// GET /reviews/location/:locationId -> all reviews for that location
-router.get("/location/:locationId", reviewsController.getReviewsByLocation);
+// GET /api/reviews?locationId={id}&page={n}&pageSize={n}
+router.get("/", reviewsController.getReviews);
 
 module.exports = router;
