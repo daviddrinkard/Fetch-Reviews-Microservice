@@ -13,7 +13,7 @@ app.get("/health", (req, res) => {
 });
 
 // Reviews API
-app.use("/reviews", reviewsRoutes);
+app.use("/api/reviews", reviewsRoutes);
 
 // Anything else is a 404.
 app.use((req, res) => {
